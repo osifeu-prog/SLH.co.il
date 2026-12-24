@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import os
 import json
+import secrets
 from datetime import datetime
 from typing import Optional
 
@@ -415,8 +416,19 @@ class ExternalPaymentRecord(BaseModel):
 SUPPORTED_PROVIDERS = {"stripe", "paypal", "growclub", "icount", "isracard", "cardcom", "meshulam", "manual_bank", "ton_direct", "bsc_direct"}
 
 
+
+def _require_service_key(x_service_key, x_admin_key):
+    """Containment 2026-12-25: fail-closed. Key only from Railway env."""
+    allowed=[]
+    for name in ("PAYMENT_SERVICE_KEY","ADMIN_API_KEYS","ADMIN_API_KEY"):
+        allowed += [k.strip() for k in os.getenv(name,"").split(",") if k.strip()]
+    provided = x_service_key or x_admin_key or ""
+    if not allowed or not provided or not any(secrets.compare_digest(provided,k) for k in allowed):
+        raise HTTPException(403, "service key required")
+
 @router.post("/external/record")
-async def external_payment_record(req: ExternalPaymentRecord, request: Request):
+async def external_payment_record(req: ExternalPaymentRecord, request: Request, x_service_key: Optional[str] = Header(None), x_admin_key: Optional[str] = Header(None)):
+    _require_service_key(x_service_key, x_admin_key)
     provider = req.provider.lower().strip()
     if provider not in SUPPORTED_PROVIDERS:
         raise HTTPException(400, f"unsupported provider '{provider}'. allowed: {sorted(SUPPORTED_PROVIDERS)}")
@@ -479,7 +491,8 @@ async def external_payment_record(req: ExternalPaymentRecord, request: Request):
 # ============================================================
 
 @router.get("/status/{user_id}")
-async def payment_status(user_id: int, bot_name: str = "ecosystem"):
+async def payment_status(user_id: int, bot_name: str = "ecosystem", x_service_key: Optional[str] = Header(None), x_admin_key: Optional[str] = Header(None)):
+    _require_service_key(x_service_key, x_admin_key)
     if _pool is None:
         raise HTTPException(500, "db pool not initialized")
     async with _pool.acquire() as conn:
@@ -601,7 +614,8 @@ async def payment_geography(x_admin_key: Optional[str] = Header(None)):
 
 
 @router.get("/receipts/{user_id}")
-async def user_receipts(user_id: int, limit: int = 50):
+async def user_receipts(user_id: int, limit: int = 50, x_service_key: Optional[str] = Header(None), x_admin_key: Optional[str] = Header(None)):
+    _require_service_key(x_service_key, x_admin_key)
     if _pool is None:
         raise HTTPException(500, "db pool not initialized")
     async with _pool.acquire() as conn:
