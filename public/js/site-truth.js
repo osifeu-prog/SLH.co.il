@@ -32,6 +32,7 @@
 
     const bar = document.createElement('div');
     bar.id = 'slh-truth-bar';
+    bar.setAttribute('dir','rtl');
     bar.innerHTML = `
       <style>
         #slh-truth-bar{
@@ -51,17 +52,17 @@
         #slh-truth-bar .pill.open{color:#00e887;border-color:rgba(0,232,135,.25);background:rgba(0,232,135,.06)}
         #slh-truth-bar .pill.closed{color:#ffd166;border-color:rgba(255,209,102,.22);background:rgba(255,209,102,.05)}
         #slh-truth-bar .pill.design{color:#c6a7ff;border-color:rgba(198,167,255,.22);background:rgba(198,167,255,.05)}
-        #slh-truth-bar a{color:#5ed6ff;text-decoration:underline}
+        #slh-truth-bar a{color:#5ed6ff;text-decoration:underline}#slh-truth-bar bdi{unicode-bidi:isolate}
         @media(max-width:700px){#slh-truth-bar .inner{justify-content:flex-start}}
       </style>
       <div class="inner">
-        <span class="label">SLH OS · מקור אמת חי</span>
+        <span class="label">מצב המערכת</span>
         <span class="pill ${exchangeOpen ? 'open' : 'closed'}">מסחר פנימי: ${exchangeOpen ? 'פתוח' : 'סגור'}</span>
         <span class="pill ${tone(data.settlement?.ton?.gate)}">TON: ${statusLabel(data.settlement?.ton?.gate, 'לא זמין')}</span>
         <span class="pill ${tone(data.settlement?.bnb?.gate)}">BNB: ${statusLabel(data.settlement?.bnb?.gate, 'לא זמין')}</span>
         <span class="pill ${participationActive ? 'open' : 'design'}">Participation: ${participationActive ? 'פעיל' : 'תכנון בלבד'}</span>
-        <span class="label">ממשק ראשי: Telegram Mini App</span>
-        <a href="/status.html">פרטי סטטוס ↗</a>
+        <span class="label">המערכת בטלגרם</span>
+        <a href="/status.html">מצב מלא ↗</a>
       </div>`;
     document.body.insertBefore(bar, document.body.firstChild);
   }

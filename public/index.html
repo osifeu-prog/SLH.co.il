@@ -214,6 +214,7 @@
       font-size: .78rem; color: var(--text3); line-height: 1.6;
     }
   </style>
+<style>.canonical-status-list div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.canonical-status-list strong{unicode-bidi:isolate}bdi{unicode-bidi:isolate}</style>
 </head>
 <body>
 
@@ -244,24 +245,24 @@
         </div>
         <div class="hero-meta-row">
           <div class="trust-badge"><span class="badge-dot"></span> מסחר פנימי ≠ DEX חיצוני</div>
-          <div class="trust-badge"><span class="badge-dot"></span> שערי Settlement נפרדים</div>
-          <div class="trust-badge"><span class="badge-dot"></span> אין הצעת IDO / Presale ציבורית פעילה</div>
+          <div class="trust-badge"><span class="badge-dot"></span> הפקדות נפרדות לכל רשת</div>
+          <div class="trust-badge"><span class="badge-dot"></span> אין גיוס ציבורי פעיל</div>
         </div>
       </div>
       <div class="hero-visual">
         <div id="canonical-status-banner" class="neural-card" role="status" aria-live="polite" style="max-width:560px;margin-inline:auto;padding:24px">
-          <span class="neural-eyebrow">Canonical live status</span>
+          <span class="neural-eyebrow">מצב חי</span>
           <h2 style="margin:8px 0 4px;font-size:1.35rem">מצב המערכת</h2>
-          <p id="site-status-message" style="color:var(--text2);margin:0 0 16px">בודק מול מקור האמת הקנוני…</p>
+          <p id="site-status-message" style="color:var(--text2);margin:0 0 16px">בודק מה פתוח ומה סגור…</p>
           <div class="canonical-status-list">
-            <div><span>מערכת</span><strong id="site-system-status" data-state="unknown">UNKNOWN</strong></div>
-            <div><span>מסחר פנימי</span><strong id="site-exchange-status" data-state="unknown">UNKNOWN</strong></div>
-            <div><span>Settlement TON</span><strong id="site-ton-status" data-state="unknown">UNKNOWN</strong></div>
-            <div><span>Settlement BNB</span><strong id="site-bnb-status" data-state="unknown">UNKNOWN</strong></div>
-            <div><span>Participation</span><strong id="site-participation-status" data-state="unknown">UNKNOWN</strong></div>
+            <div><span>המערכת</span><strong id="site-system-status" data-state="unknown">בודק…</strong></div>
+            <div><span>מסחר פנימי</span><strong id="site-exchange-status" data-state="unknown">בודק…</strong></div>
+            <div><span>הפקדות <bdi>TON</bdi></span><strong id="site-ton-status" data-state="unknown">בודק…</strong></div>
+            <div><span>הפקדות <bdi>BNB</bdi></span><strong id="site-bnb-status" data-state="unknown">בודק…</strong></div>
+            <div><span>השתתפות ציבורית / גיוס</span><strong id="site-participation-status" data-state="unknown">בודק…</strong></div>
           </div>
-          <p id="site-status-updated" style="font-size:.8rem;color:var(--text3);margin:14px 0 0">אין להסתמך על מידע שמור או על נתון שלא אומת.</p>
-          <a href="/status.html" style="display:inline-block;margin-top:12px;color:var(--accent);text-decoration:underline">פתח את דף הסטטוס המלא ←</a>
+          <p id="site-status-updated" style="font-size:.8rem;color:var(--text3);margin:14px 0 0">אם כתוב ״סגור״ או ״לא ידוע״ — לא מפקידים.</p>
+          <a href="/status.html" style="display:inline-block;margin-top:12px;color:var(--accent);text-decoration:underline">למצב המערכת המלא ←</a>
         </div>
       </div>
     </div>
@@ -299,23 +300,6 @@
     </div>
   </section>
 
-  <!-- ═══════════════════ CANONICAL RUNTIME EVIDENCE ═══════════════════ -->
-  <section class="neural-section" id="live-metrics" style="padding-top:0">
-    <div class="neural-container">
-      <div class="section-header">
-        <span class="neural-eyebrow">Runtime evidence</span>
-        <h2>נתוני Runtime ממקור האמת</h2>
-        <p>המספרים כאן מתקבלים מה־runtime registry. הם אינם מדד למספר משתמשים פעילים, לנזילות או לנפח מסחר.</p>
-      </div>
-      <div class="neural-grid neural-grid-3">
-        <div class="neural-card neural-stat"><div class="stat-value" id="site-runtime-handlers">UNKNOWN</div><div class="stat-label">Handlers רשומים</div></div>
-        <div class="neural-card neural-stat"><div class="stat-value" id="site-runtime-commands">UNKNOWN</div><div class="stat-label">פקודות ייחודיות</div></div>
-        <div class="neural-card neural-stat"><div class="stat-value" id="site-runtime-collisions">UNKNOWN</div><div class="stat-label">התנגשויות בפקודות</div></div>
-      </div>
-      <p id="site-runtime-updated" style="text-align:center;color:var(--text3);font-size:.82rem;margin-top:18px">אם הבדיקה לא זמינה, הנתון נשאר UNKNOWN.</p>
-    </div>
-  </section>
-
   <!-- ═══════════════════ ASSET MODEL ═══════════════════ -->
   <section class="neural-section" id="tokens">
     <div class="neural-container">
@@ -339,7 +323,7 @@
         <article class="neural-card">
           <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
           <h3>TON / BNB Settlement</h3>
-          <p style="color:var(--text2);line-height:1.65">כל רשת נבדקת בנפרד. אם השער מוצג CLOSED או UNKNOWN, אין לשלוח נכס לצורך הפקדה.</p>
+          <p style="color:var(--text2);line-height:1.65">כל רשת נבדקת בנפרד. אם כתוב ״סגור״ או ״לא ידוע״, לא שולחים נכס ולא מפקידים.</p>
           <a href="/status.html" style="color:var(--accent)">בדוק סטטוס חי ←</a>
         </article>
       </div>
@@ -367,8 +351,8 @@
         </a>
         <a href="https://t.me/Me_ad_main_bot" target="_blank" rel="noopener noreferrer" class="neural-card" style="display:block;text-decoration:none;color:var(--text)">
           <div class="card-icon"><i class="fab fa-telegram"></i></div>
-          <h3>רובוטוש · Telegram</h3>
-          <p style="color:var(--text2)">בדיקות תפעוליות קוליות וכניסה למערכת. אין לשלוח seed phrase או מפתח פרטי.</p>
+          <h3>הבוט בטלגרם</h3>
+          <p style="color:var(--text2)">כניסה למערכת דרך טלגרם. אין לשלוח מילות שחזור או מפתח פרטי.</p>
         </a>
       </div>
     </div>
@@ -436,7 +420,7 @@
         <p>האתר אינו מציע השתתפות או הפקדת BNB/TON לצורך גיוס ציבורי. מסמכים היסטוריים אינם אישור להצעה פעילה או להבטחת תשואה.</p>
       </div>
       <div class="neural-card" style="max-width:900px;margin:0 auto;padding:28px">
-        <p style="color:var(--text2);line-height:1.7;margin-top:0">מסחר פנימי ב־SLH OS, נכס on-chain ב־BSC ו־Settlement של TON/BNB אינם אותו מוצר. לפני פעולה יש לבדוק את מצב המקור הקנוני; שער CLOSED או UNKNOWN פירושו שאין לבצע את הפעולה.</p>
+        <p style="color:var(--text2);line-height:1.7;margin-top:0">מסחר פנימי ב־SLH OS, נכס on-chain ב־BSC ו־Settlement של TON/BNB אינם אותו מוצר. לפני פעולה יש לבדוק את מצב המקור הקנוני; ״סגור״ או ״לא ידוע״ פירושו שלא מבצעים את הפעולה.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
           <a href="/status.html" class="neural-btn neural-btn-gold">בדוק סטטוס קנוני</a>
           <a href="https://slh-cloud-bot-production.up.railway.app/mini-app-v4" target="_blank" rel="noopener noreferrer" class="neural-btn neural-btn-ghost">פתח Mini App</a>
@@ -451,7 +435,7 @@
       <div class="section-header"><span class="neural-eyebrow">Safe use</span><h2>כללי שימוש בסיסיים</h2></div>
       <div class="neural-grid neural-grid-3">
         <article class="neural-card"><div class="card-icon"><i class="fas fa-key"></i></div><h3>לעולם לא למסור מפתחות</h3><p style="color:var(--text2);line-height:1.65">אין למסור seed phrase, מפתח פרטי או קוד אישור. תמיכה אינה זקוקה אליהם.</p></article>
-        <article class="neural-card"><div class="card-icon"><i class="fas fa-circle-check"></i></div><h3>בדיקה לפני פעולה</h3><p style="color:var(--text2);line-height:1.65">בדקו את היעד והנכס במסך האישור. אם השער CLOSED או UNKNOWN, אל תשלחו נכס ואל תנסו לעקוף את החסימה.</p></article>
+        <article class="neural-card"><div class="card-icon"><i class="fas fa-circle-check"></i></div><h3>בדיקה לפני פעולה</h3><p style="color:var(--text2);line-height:1.65">בדקו את היעד והנכס במסך האישור. אם כתוב ״סגור״ או ״לא ידוע״, לא שולחים נכס ולא מנסים לעקוף.</p></article>
         <article class="neural-card"><div class="card-icon"><i class="fas fa-code-branch"></i></div><h3>לא לערבב מקורות אמת</h3><p style="color:var(--text2);line-height:1.65">סטטוס Internal Exchange אינו מוכיח נזילות DEX או פתיחת Settlement. מסמכים היסטוריים והודעות ישנות אינם מקור ביצוע.</p></article>
       </div>
     </div>
@@ -474,7 +458,7 @@
     <div style="padding:22px 26px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.02);font-size:.9rem;color:var(--text3);line-height:1.75">
       <strong style="color:var(--text2)">שקיפות והגבלות פעילות</strong>
       <p>התוכן באתר מספק מידע כללי על מערכת SLH OS. הוא אינו הצעת השקעה, IDO, Presale או מוצר Participation ציבורי ואינו מבטיח רווח או תשואה.</p>
-      <p>מצב מסחר והתחשבנות נקבע לפי מקור האמת הקנוני. אם המקור אינו זמין, הנתון מוצג כ־UNKNOWN. אל תבצעו העברה על בסיס כתובת, נתון או מסמך היסטורי.</p>
+      <p>מצב מסחר והתחשבנות נקבע לפי מקור האמת הקנוני. אם המקור אינו זמין, יופיע ״לא ידוע״. אל תבצעו העברה על בסיס כתובת, נתון או מסמך היסטורי.</p>
       <p>המידע אינו ייעוץ פיננסי, משפטי או מס. בדקו באופן עצמאי פרטי עסקה וכתובות לפני חתימה.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px">
         <a href="/status.html" style="color:var(--accent);text-decoration:underline;font-weight:600">→ סטטוס מערכת קנוני</a>
@@ -496,18 +480,16 @@
       function put(id, value, state) {
         const node = document.getElementById(id);
         if (!node) return;
-        node.textContent = String(value ?? 'UNKNOWN');
+        node.textContent = String(value ?? 'לא ידוע');
         node.dataset.state = state || 'unknown';
       }
       function markUnknown(message) {
-        ['site-system-status','site-exchange-status','site-ton-status','site-bnb-status','site-participation-status',
-         'site-runtime-handlers','site-runtime-commands','site-runtime-collisions'].forEach(id => put(id, 'UNKNOWN', 'unknown'));
-        put('site-status-message', message || 'לא ניתן לאמת כרגע. אין להסתמך על נתונים שמורים.', 'unknown');
-        put('site-status-updated', 'מקור האמת אינו זמין — יש לבדוק שוב לפני כל פעולה.', 'unknown');
-        put('site-runtime-updated', 'נתוני Runtime אינם זמינים כרגע.', 'unknown');
+        ['site-system-status','site-exchange-status','site-ton-status','site-bnb-status','site-participation-status'].forEach(id => put(id, 'לא ידוע', 'unknown'));
+        put('site-status-message', message || 'לא הצלחנו לבדוק כרגע.', 'unknown');
+        put('site-status-updated', 'לבדוק שוב לפני כל פעולה בכסף.', 'unknown');
       }
       function gateValue(value) {
-        return value === 'OPEN' ? 'OPEN' : value === 'CLOSED' ? 'CLOSED' : 'UNKNOWN';
+        return value === 'OPEN' ? 'פתוח' : value === 'CLOSED' ? 'סגור' : 'לא ידוע';
       }
       async function load() {
         try {
@@ -524,36 +506,31 @@
           const participation = data.participation || {};
           const runtime = data.runtime || {};
 
-          put('site-system-status', system.status || 'UNKNOWN', system.status === 'ONLINE' ? 'open' : 'unknown');
+          put('site-system-status', system.status === 'ONLINE' ? 'פועלת' : 'לא ידוע', system.status === 'ONLINE' ? 'open' : 'unknown');
 
           const exchangeGate = gateValue(exchange.gate);
-          const exchangeText = exchangeGate + ' · ' + (exchange.readiness === true ? 'READY' : 'NOT READY');
-          put('site-exchange-status', exchangeText, exchangeGate === 'OPEN' && exchange.readiness === true ? 'open' : exchangeGate === 'CLOSED' ? 'closed' : 'unknown');
+          const exchangeText = exchangeGate;
+          put('site-exchange-status', exchangeText, exchange.gate === 'OPEN' && exchange.readiness === true ? 'open' : exchange.gate === 'CLOSED' ? 'closed' : 'unknown');
 
           const tonGate = gateValue(ton.gate);
-          const tonText = tonGate + ' · ' + (ton.ready === true ? 'READY' : 'NOT READY');
-          put('site-ton-status', tonText, tonGate === 'OPEN' && ton.ready === true ? 'open' : tonGate === 'CLOSED' ? 'closed' : 'unknown');
+          const tonText = tonGate;
+          put('site-ton-status', tonText, ton.gate === 'OPEN' && ton.ready === true ? 'open' : ton.gate === 'CLOSED' ? 'closed' : 'unknown');
 
           const bnbGate = gateValue(bnb.gate);
-          const bnbEvidence = String(bnb.evidence_status || 'UNKNOWN');
-          const bnbText = bnbGate + ' · ' + bnbEvidence;
-          put('site-bnb-status', bnbText, bnbGate === 'OPEN' && bnb.ready === true ? 'open' : bnbGate === 'CLOSED' ? 'closed' : 'unknown');
+          const bnbText = bnbGate;
+          put('site-bnb-status', bnbText, bnb.gate === 'OPEN' && bnb.ready === true ? 'open' : bnb.gate === 'CLOSED' ? 'closed' : 'unknown');
 
-          const participationText = participation.active === true ? 'ACTIVE' : participation.release || 'DESIGN_ONLY';
+          const participationText = participation.active === true ? 'פעיל' : 'בתכנון בלבד';
           put('site-participation-status', participationText, participation.active === true ? 'open' : 'closed');
 
-          put('site-runtime-handlers', Number.isFinite(runtime.handlers) ? runtime.handlers.toLocaleString() : 'UNKNOWN', 'neutral');
-          put('site-runtime-commands', Number.isFinite(runtime.commands) ? runtime.commands.toLocaleString() : 'UNKNOWN', 'neutral');
-          put('site-runtime-collisions', Number.isFinite(runtime.collisions) ? runtime.collisions.toLocaleString() : 'UNKNOWN', Number(runtime.collisions) === 0 ? 'open' : 'closed');
 
-          put('site-status-message', 'מקור: SLH OS canonical read models · לא מאוחסנים נתוני משתמשים אישיים בדף זה.', 'open');
+          put('site-status-message', 'אין כאן נתונים אישיים. כל שורה מתארת רק את מה שכתוב בה.', 'open');
           const stamp = Number(system.updated_at);
           put('site-status-updated', Number.isFinite(stamp) && stamp > 0
-            ? 'עודכן לפי מקור האמת: ' + new Date(stamp * 1000).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' })
-            : 'התקבלה תשובה קנונית ללא חותמת זמן.', 'neutral');
-          put('site-runtime-updated', 'נתוני Runtime מה־registry הקנוני. הם אינם מדד לנזילות או לנפח מסחר.', 'neutral');
+            ? 'עודכן: ' + new Date(stamp * 1000).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' })
+            : 'עודכן כרגע.', 'neutral');
         } catch (_) {
-          markUnknown('לא ניתן לאמת כרגע מול מקור האמת הקנוני.');
+          markUnknown('לא הצלחנו לבדוק כרגע.');
         }
       }
       load();
