@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="סטטוס ציבורי לקריאה בלבד של SLH OS ממקור האמת הקנוני.">
+  <meta name="description" content="מצב המערכת של SLH, בשפה פשוטה ובלי נתונים אישיים.">
   <link rel="canonical" href="https://slh-nft.com/status.html">
-  <title>SLH OS · סטטוס חי קנוני</title>
+  <title>SLH · מצב המערכת</title>
   <style>
     :root{color-scheme:dark;--bg:#070b13;--panel:#101725;--line:#283244;--text:#f5f7fb;--muted:#a7b2c5;--cyan:#62d8ff;--green:#70e4a5;--amber:#ffd166;--red:#ff9a9a}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17283b 0,var(--bg) 50%);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
@@ -14,50 +14,44 @@
     p{color:var(--muted)}.intro{max-width:760px;margin:0 0 20px}.banner{padding:16px 18px;border:1px solid #604e2b;background:#211b10;border-radius:14px;margin:24px 0;color:#ffe4a4}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
     .card{background:linear-gradient(160deg,#131d2c,var(--panel));border:1px solid var(--line);border-radius:16px;padding:19px;min-height:118px}
-    .label{color:var(--muted);font-size:.85rem}.value{font-size:1.25rem;font-weight:750;margin-top:6px;overflow-wrap:anywhere}.value[data-state="open"]{color:var(--green)}.value[data-state="closed"]{color:var(--amber)}.value[data-state="unknown"]{color:var(--red)}.detail{font-size:.84rem;color:var(--muted);margin-top:6px}
+    .label{color:var(--muted);font-size:.95rem}.value,.detail,.label{unicode-bidi:isolate}bdi{unicode-bidi:isolate}.value{font-size:1.25rem;font-weight:750;margin-top:6px;overflow-wrap:anywhere}.value[data-state="open"]{color:var(--green)}.value[data-state="closed"]{color:var(--amber)}.value[data-state="unknown"]{color:var(--red)}.detail{font-size:.84rem;color:var(--muted);margin-top:6px}
     .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.links a{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:10px;border:1px solid #38506a;color:var(--cyan);text-decoration:none}.links a.primary{background:#183247}
     .updated{font-size:.82rem;color:var(--muted);margin-top:20px}.foot{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:.84rem;color:var(--muted)}
   </style>
 </head>
 <body>
 <main>
-  <h1>⚡ SLH OS · סטטוס חי</h1>
-  <p class="intro">העמוד מציג נתונים ציבוריים לקריאה בלבד ממקור האמת הקנוני של SLH OS. הוא אינו מבצע עסקאות ואינו מחליף את בדיקת האישור במסך הפעולה.</p>
-  <div class="banner">אין כאן הצעת השקעה ציבורית. מסחר פנימי, נכסי on-chain והתחשבנות חיצונית הם מסלולים נפרדים. אין לשלוח נכס כאשר השער סגור או כשהסטטוס אינו זמין.</div>
+  <h1>מצב המערכת</h1>
+  <p class="intro">כאן רואים מה פתוח ומה סגור, בשפה פשוטה. העמוד רק מציג מצב — הוא לא מבצע עסקאות ולא מחזיק כסף.</p>
+  <div class="banner">אין כאן הצעת השקעה. אם כתוב ״סגור״ או ״לא ידוע״ — לא שולחים כסף ולא מפקידים.</div>
 
   <div class="grid" aria-live="polite">
-    <section class="card"><div class="label">מערכת</div><div class="value" id="system" data-state="unknown">UNKNOWN</div><div class="detail">מצב שירות מהמקור הקנוני</div></section>
-    <section class="card"><div class="label">מסחר פנימי</div><div class="value" id="exchange" data-state="unknown">UNKNOWN</div><div class="detail" id="exchange-detail">מוכנות טרייה נבדקת בנתיב הביצוע</div></section>
-    <section class="card"><div class="label">TON Settlement</div><div class="value" id="ton" data-state="unknown">UNKNOWN</div><div class="detail" id="ton-detail">שער ומוכנות</div></section>
-    <section class="card"><div class="label">BNB Settlement</div><div class="value" id="bnb" data-state="unknown">UNKNOWN</div><div class="detail" id="bnb-detail">שער וסטטוס הראיה</div></section>
-    <section class="card"><div class="label">Participation</div><div class="value" id="participation" data-state="unknown">UNKNOWN</div><div class="detail">מצב שחרור של מוצר ציבורי</div></section>
-    <section class="card"><div class="label">Runtime handlers</div><div class="value" id="handlers" data-state="unknown">UNKNOWN</div><div class="detail">נתון registry בלבד</div></section>
-    <section class="card"><div class="label">פקודות ייחודיות</div><div class="value" id="commands" data-state="unknown">UNKNOWN</div><div class="detail">פקודות runtime ייחודיות</div></section>
-    <section class="card"><div class="label">התנגשויות פקודות</div><div class="value" id="collisions" data-state="unknown">UNKNOWN</div><div class="detail">מספר התנגשויות לפי registry</div></section>
+    <section class="card"><div class="label">המערכת</div><div class="value" id="system" data-state="unknown">בודק…</div><div class="detail">האם השירות פועל</div></section>
+    <section class="card"><div class="label">מסחר פנימי בתוך המערכת</div><div class="value" id="exchange" data-state="unknown">בודק…</div><div class="detail" id="exchange-detail">רק בתוך SLH, לא בורסה חיצונית</div></section>
+    <section class="card"><div class="label">הפקדות <bdi>TON</bdi></div><div class="value" id="ton" data-state="unknown">בודק…</div><div class="detail" id="ton-detail">האם מותר להפקיד כרגע</div></section>
+    <section class="card"><div class="label">הפקדות <bdi>BNB</bdi></div><div class="value" id="bnb" data-state="unknown">בודק…</div><div class="detail" id="bnb-detail">האם מותר להפקיד כרגע</div></section>
+    <section class="card"><div class="label">השתתפות ציבורית / גיוס</div><div class="value" id="participation" data-state="unknown">בודק…</div><div class="detail">אין מכירת טוקן לציבור כרגע</div></section>
   </div>
 
-  <div class="updated">מקור: <span id="source">UNKNOWN</span><br>עדכון אחרון: <span id="updated">UNKNOWN</span><br><span id="message">ממתין לתשובה קנונית…</span></div>
+  <div class="updated">עדכון אחרון: <span id="updated">בודק…</span><br><span id="message">בודק את המצב…</span></div>
   <div class="links">
-    <a class="primary" href="https://slh-cloud-bot-production.up.railway.app/mini-app-v4" rel="noopener">פתח את SLH OS Mini App ↗</a>
-    <a href="https://t.me/Me_ad_main_bot" rel="noopener">פתח את רובוטוש בטלגרם ↗</a>
+    <a class="primary" href="https://slh-cloud-bot-production.up.railway.app/mini-app-v4" rel="noopener">פתח את המערכת בטלגרם ↗</a>
+    <a href="https://t.me/Me_ad_main_bot" rel="noopener">פתח את הבוט בטלגרם ↗</a>
     <a href="/">דף הבית</a>
   </div>
-  <div class="foot">אם מקור האמת אינו זמין, הנתון נשאר UNKNOWN. אל תסיקו שמסחר חיצוני, נזילות או הפקדת BNB פתוחים מתוך סטטוס המסחר הפנימי.</div>
+  <div class="foot">אם לא הצלחנו לבדוק, יופיע ״לא ידוע״. מסחר פנימי פתוח לא אומר שהפקדות או מסחר חיצוני פתוחים.</div>
 </main>
 <script>
 (function(){
   'use strict';
   const URL='https://slh-cloud-bot-production.up.railway.app/api/public/site-status';
-  function put(id,value,state){const el=document.getElementById(id);if(!el)return;el.textContent=String(value??'UNKNOWN');el.dataset.state=state||'unknown';}
-  function gate(v){return v==='OPEN'?'OPEN':v==='CLOSED'?'CLOSED':'UNKNOWN';}
-  function numeric(v){return Number.isFinite(v)?v.toLocaleString('he-IL'):'UNKNOWN';}
+  function put(id,value,state){const el=document.getElementById(id);if(!el)return;el.textContent=String(value);el.dataset.state=state||'unknown';}
+  function gateText(v){return v==='OPEN'?'פתוח':v==='CLOSED'?'סגור':'לא ידוע';}
+  function gateState(v,ready){return v==='OPEN'&&ready?'open':v==='CLOSED'?'closed':'unknown';}
   function unknown(message){
-    ['system','exchange','ton','bnb','participation','handlers','commands','collisions'].forEach(id=>put(id,'UNKNOWN','unknown'));
-    put('source','UNKNOWN','unknown');put('updated','UNKNOWN','unknown');
-    put('message',message||'לא ניתן לאמת כרגע. בדקו שוב לפני כל פעולה.','unknown');
-    put('exchange-detail','לא התקבלה תשובה מהמקור הקנוני','unknown');
-    put('ton-detail','לא התקבלה תשובה מהמקור הקנוני','unknown');
-    put('bnb-detail','לא התקבלה תשובה מהמקור הקנוני','unknown');
+    ['system','exchange','ton','bnb','participation'].forEach(id=>put(id,'לא ידוע','unknown'));
+    put('updated','לא ידוע','unknown');
+    put('message',message,'unknown');
   }
   async function load(){
     try{
@@ -65,26 +59,19 @@
       if(!response.ok)throw new Error('HTTP');
       const d=await response.json();
       if(d?.ok!==true||d?.schema_version!==1||!d.system||!d.exchange||!d.settlement)throw new Error('SCHEMA');
-      const exGate=gate(d.exchange.gate);
-      put('system',d.system.status||'UNKNOWN',d.system.status==='ONLINE'?'open':'unknown');
-      put('exchange',exGate,exGate==='OPEN'&&d.exchange.readiness===true?'open':exGate==='CLOSED'?'closed':'unknown');
-      put('exchange-detail',String(d.exchange.verdict||'UNKNOWN')+' · readiness '+(d.exchange.readiness===true?'PASS':d.exchange.readiness===false?'BLOCKED':'UNKNOWN'),'neutral');
-      const ton=d.settlement.ton||{},tonGate=gate(ton.gate);
-      put('ton',tonGate,tonGate==='OPEN'&&ton.ready===true?'open':tonGate==='CLOSED'?'closed':'unknown');
-      put('ton-detail','Readiness: '+(ton.ready===true?'PASS':ton.ready===false?'BLOCKED':'UNKNOWN'),'neutral');
-      const bnb=d.settlement.bnb||{},bnbGate=gate(bnb.gate);
-      put('bnb',bnbGate,bnbGate==='OPEN'&&bnb.ready===true?'open':bnbGate==='CLOSED'?'closed':'unknown');
-      put('bnb-detail','Evidence: '+String(bnb.evidence_status||'UNKNOWN')+' · Readiness: '+(bnb.ready===true?'PASS':bnb.ready===false?'BLOCKED':'UNKNOWN'),'neutral');
-      put('participation',d.participation?.active===true?'ACTIVE':String(d.participation?.release||'DESIGN_ONLY'),d.participation?.active===true?'open':'closed');
-      const rt=d.runtime||{};
-      put('handlers',numeric(rt.handlers),Number.isFinite(rt.handlers)?'neutral':'unknown');
-      put('commands',numeric(rt.commands),Number.isFinite(rt.commands)?'neutral':'unknown');
-      put('collisions',numeric(rt.collisions),Number(rt.collisions)===0?'open':Number.isFinite(rt.collisions)?'closed':'unknown');
-      put('source',d.source||'UNKNOWN','neutral');
+      put('system',d.system.status==='ONLINE'?'פועלת':'לא ידוע',d.system.status==='ONLINE'?'open':'unknown');
+      put('exchange',gateText(d.exchange.gate),gateState(d.exchange.gate,d.exchange.readiness===true));
+      put('exchange-detail',d.exchange.gate==='OPEN'?'רק בתוך SLH, לא בורסה חיצונית':'סגור כרגע בתוך המערכת','neutral');
+      const ton=d.settlement.ton||{},bnb=d.settlement.bnb||{};
+      put('ton',gateText(ton.gate),gateState(ton.gate,ton.ready===true));
+      put('ton-detail',ton.gate==='OPEN'?'מותר להפקיד לפי ההוראות בבוט':'לא מפקידים כרגע','neutral');
+      put('bnb',gateText(bnb.gate),gateState(bnb.gate,bnb.ready===true));
+      put('bnb-detail',bnb.gate==='OPEN'?'מותר להפקיד לפי ההוראות בבוט':'לא מפקידים כרגע','neutral');
+      put('participation',d.participation?.active===true?'פעיל':'בתכנון בלבד',d.participation?.active===true?'open':'closed');
       const ts=Number(d.system.updated_at);
-      put('updated',Number.isFinite(ts)&&ts>0?new Date(ts*1000).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem'}):'UNKNOWN','neutral');
-      put('message','התקבל payload קנוני. כל שער מתאר רק את התחום המוצג.','neutral');
-    }catch(_){unknown('המקור הקנוני אינו זמין כרגע. אין להסתמך על נתונים שמורים או לבצע פעולה פיננסית.');}
+      put('updated',Number.isFinite(ts)&&ts>0?new Date(ts*1000).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem'}):'לא ידוע','neutral');
+      put('message','המצב עודכן. כל שורה מתארת רק את מה שכתוב בה.','neutral');
+    }catch(_){unknown('לא הצלחנו לבדוק כרגע. לא מבצעים פעולה בכסף עד לבדיקה חוזרת.');}
   }
   load();setInterval(load,30000);
 })();

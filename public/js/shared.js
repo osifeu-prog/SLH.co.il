@@ -668,7 +668,7 @@ function renderFooter() {
         <div><h4>👥 קהילה</h4><ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:9px">
           <li><a href="/community.html">קהילה</a></li><li><a href="${miniApp}">הפניות ותגמולים</a></li><li><a href="/blog.html">עדכונים</a></li></ul></div>
         <div><h4>🔗 קישורים</h4><ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:9px">
-          <li><a href="https://t.me/Me_ad_main_bot" target="_blank" rel="noopener noreferrer">רובוטוש · SLH OS</a></li><li><a href="/disclosure.html">גילוי סיכון ושקיפות</a></li><li><a href="/terms.html">תנאי שימוש</a></li><li><a href="/privacy.html">פרטיות</a></li></ul></div>
+          <li><a href="https://t.me/Me_ad_main_bot" target="_blank" rel="noopener noreferrer">הבוט בטלגרם</a></li><li><a href="/disclosure.html">גילוי סיכון ושקיפות</a></li><li><a href="/terms.html">תנאי שימוש</a></li><li><a href="/privacy.html">פרטיות</a></li></ul></div>
       </div>
       <div style="max-width:1120px;margin:0 auto;padding-top:22px;border-top:1px solid var(--border);text-align:center">
         <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px"><img src="/img/logo.svg" alt="SLH OS" style="width:32px;height:32px"><strong>SLH OS</strong></div>
@@ -1185,10 +1185,7 @@ async function renderSLHIndexWidget() {
 
   // Don't render on every page — only if page has #slh-index-slot OR is a main public page
   const slot = document.getElementById('slh-index-slot');
-  const mainPages = ['/', '/index.html', '/about.html', '/whitepaper.html', '/buy.html', '/community.html', '/gallery.html'];
-  const shouldAuto = mainPages.includes(location.pathname);
-  if (!slot && !shouldAuto) return;
-
+  if (!slot) return; // no floating widget: it overlapped page text on phones
   let data;
   try {
     const r = await fetch(`${API_BASE}/api/creator/slh-index`);
@@ -1202,25 +1199,18 @@ async function renderSLHIndexWidget() {
 
   const arrow = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '→';
   const color = trend === 'up' ? '#00ff41' : trend === 'down' ? '#ff4444' : '#9ba0b5';
-  const label = idx === null ? 'N/A' : `${idx.toFixed(2)}×`;
+  if (idx === null || !(idx > 0)) return; // 0.00 is not a meaningful index
+  const label = `${idx.toFixed(2)}×`;
 
   const html = `
-    <a href="/alpha-progress.html" id="slh-index-widget" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:50px;color:#fff;text-decoration:none;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;backdrop-filter:blur(10px)" title="SLH Index · מדד ROI של הקהילה · ${count} משתמשים">
-      <span style="color:#9ba0b5">SLH Index</span>
+    <a href="/alpha-progress.html" id="slh-index-widget" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:50px;color:#fff;text-decoration:none;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;backdrop-filter:blur(10px)" title="מדד קהילה · ${count} משתמשים">
+      <span style="color:#9ba0b5">מדד קהילה</span>
       <strong style="color:${color}">${label}</strong>
       <span style="color:${color}">${arrow}</span>
     </a>
   `;
 
-  if (slot) {
-    slot.innerHTML = html;
-  } else {
-    // Floating position — bottom-end, respecting existing bug FAB + beta banner
-    const fl = document.createElement('div');
-    fl.style.cssText = 'position:fixed;bottom:84px;inset-inline-start:16px;z-index:9996';
-    fl.innerHTML = html;
-    document.body.appendChild(fl);
-  }
+  slot.innerHTML = html;
 }
 
 /* ===== PWA SERVICE WORKER ===== */
